@@ -93,9 +93,5 @@ function ValidateRegistration(string $name, string $email, ?Event $event): array
 // Validate the user is admin
 function IsAdmin(): bool
 {
-    // If they are logged in username will be set
-    if (isset($_SESSION['username'])) {
-        return true;
-    }
-    return false;
+    return isset($_SESSION['username']);
 }

@@ -1,4 +1,5 @@
 <?php
+session_start();
 // database connection
 require "includes/database.php";
 require 'functions/functions.php';

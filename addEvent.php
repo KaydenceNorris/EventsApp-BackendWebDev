@@ -1,8 +1,13 @@
 <?php
+session_start();
 require "includes/database.php";
 require 'functions/functions.php';
 require_once 'functions/adminfunctions.php';
-IsAdmin();
+
+if (!IsAdmin()) {
+    header('Location: login.php');
+    exit;
+}
 $errors = [];
 $success = false;
 $title = $eventDate = $location = $description = '';
@@ -16,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $errors = ValidateEvent($title, $eventDate, $location, $description);
 
     if (empty($errors)) {
-        AddEvent($db,$title,$eventDate,$location,$description);
+        AddEvent($db, $title, $eventDate, $location, $description);
         $success = true;
     }
 }
@@ -36,14 +41,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <div class="row justify-content-center">
         <div class="col-lg-8">
             <h1 class="mb-4">Create Event</h1>
-             <?php if ($errors): ?>
-                        <ul>
-                            <?php foreach ($errors as $error): ?>
-                                <li><?= htmlspecialchars($error) ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                    <?php endif; ?>
+            <?php if ($errors): ?>
+                <ul>
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= htmlspecialchars($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
 
+            <?php if ($success) : ?>
+                <p>Event Added</p>
+            <?php endif ?>
             <form method="post">
                 <div class="mb-3">
                     <label for="title" class="form-label">Title</label>
@@ -68,9 +76,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <button type="submit" class="btn btn-primary">Save event</button>
                 <a href="admin.php" class="btn btn-outline-secondary">Cancel</a>
             </form>
-            <?php if($success) :?>
-            <p>Event Added</p>
-            <?php endif ?>
         </div>
     </div>
 </body>

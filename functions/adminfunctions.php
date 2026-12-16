@@ -40,3 +40,24 @@ function ValidateEvent($title, $eventDate, $location, $description): array
 
     return $errors;
 }
+
+// Delete an event
+function DeleteEvent($db,$id)
+{
+    // Deletes registrations along with event
+    $statement = $db->prepare("DELETE FROM registrations WHERE event_id = :id");
+    $statement->execute([':id' => $id]);
+    
+    $sql = "DELETE FROM events WHERE id = :id";
+    $statement = $db->prepare($sql);
+    $event = $statement->execute([':id' => $id]);
+
+}
+
+// Update function
+function UpdateEvent($db,$id,$title,$eventDate,$location,$description){
+    $sql = "UPDATE events SET title = :title, event_date = :event_date, location = :location, description = :description WHERE id = :id";
+    $statement = $db->prepare($sql);
+    $statement->execute([':title' => $title,':event_date' => $eventDate,':location' => $location,':description' => $description,':id' => $id,
+    ]);
+}

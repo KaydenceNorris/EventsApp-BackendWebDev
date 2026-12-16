@@ -1,9 +1,8 @@
 <?php
-session_start();
 require_once 'functions/functions.php';
 
 
-$isAdmin = IsAdmin();
+
 
 ?>
 
@@ -27,13 +26,13 @@ $isAdmin = IsAdmin();
             <ul class="navbar-nav me-auto">
                 <li class="nav-item">
                     <a class="nav-link" href="list.php">Events</a>
-                    <?php if ($isAdmin): ?>
+                    <?php if (isAdmin()): ?>
                         <a class="nav-link" href="admin.php">Admin</a>
                     <?php endif ?>
                 </li>
             </ul>
             <!-- Hides login button if the are already logged in -->
-            <?php if (!$isAdmin): ?>
+            <?php if (!isAdmin()): ?>
                 <a class="btn btn-outline-light" href="login.php">Login</a>
             <?php endif ?>
         </div>
