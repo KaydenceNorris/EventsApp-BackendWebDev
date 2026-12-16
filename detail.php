@@ -9,6 +9,23 @@ $event = GetEventById($db, $id);
 
 // Redirecting if there is no event with the id passed in
 RedirectIfNull($event);
+
+// Form validation 
+$errors = [];
+$name = '';
+$email = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $name = trim($_POST['name'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $eventId = filter_input(INPUT_POST, 'event_id', FILTER_VALIDATE_INT);
+
+    $errors = ValidateRegistration($name, $email, $event);
+
+    if (empty($errors)) {
+        AddRegistration($db,$name,$email,$event->id);
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -39,10 +56,6 @@ RedirectIfNull($event);
             <div class="card">
                 <div class="card-body">
                     <h2 class="h4 card-title">Register</h2>
-
-                    <!-- Show one of these after the form is submitted -->
-                    <div class="alert alert-success">Thanks, Name! You're registered for Event title.</div>
-                    <div class="alert alert-danger">Please enter a valid email address.</div>
 
                     <form method="post">
                         <input type="hidden" name="event_id" value="1">
