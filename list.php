@@ -1,7 +1,7 @@
 <?php
 // database connection
 require "includes/database.php";
-require 'functions/sqlfunctions.php';
+require 'functions/functions.php';
 
 $eventList = GetAllEvents($db);
 
