@@ -1,0 +1,42 @@
+<?php
+// This file contains the admin only functions (Add/Edit/Delete)
+
+// Rund the sql to actaully create the event
+function AddEvent($db, $title, $date, $location, $description)
+{
+    $sql = "INSERT INTO `events` ( `title`, `event_date`, `location`, `description`) VALUES (:title, :date, :location,:description)";
+    $statement = $db->prepare($sql);
+    $statement->execute([':title' => $title, ':date' => $date, ':location' => $location, ':description' => $description]);
+}
+
+// Validates the creation of an event
+function ValidateEvent($title, $eventDate, $location, $description): array
+{
+    $errors = [];
+
+    if ($title === '') {
+        $errors['title'] = 'Please enter a title.';
+    } elseif (mb_strlen($title) > 255) {
+        $errors['title'] = 'Title must be 255 characters or fewer.';
+    }
+
+    // Comparing the formatted date to the input catches impossible dates like Feb 31
+    $date = DateTime::createFromFormat('Y-m-d\TH:i', $eventDate);
+    if ($eventDate === '') {
+        $errors['event_date'] = 'Please choose a date and time.';
+    } elseif (!$date || $date->format('Y-m-d\TH:i') !== $eventDate) {
+        $errors['event_date'] = 'Please enter a valid date and time.';
+    }
+
+    if ($location === '') {
+        $errors['location'] = 'Please enter a location.';
+    } elseif (mb_strlen($location) > 255) {
+        $errors['location'] = 'Location must be 255 characters or fewer.';
+    }
+
+    if ($description === '') {
+        $errors['description'] = 'Please enter a description.';
+    }
+
+    return $errors;
+}

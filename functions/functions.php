@@ -39,7 +39,22 @@ function AddRegistration($db, $name, $email, $event)
 {
     $sql = "INSERT INTO `registrations` (`event_id`, `name`, `email`, `registered_at`) VALUES (:event, :name, :email, :time)";
     $statement = $db->prepare($sql);
-    $statement->execute([':event' => $event,':name'=> $name, ':email'=> $email, ':time'=>date('Y-m-d')]);
+    $statement->execute([':event' => $event, ':name' => $name, ':email' => $email, ':time' => date('Y-m-d')]);
+}
+
+// validates log in
+function ValidateLogin($db, $username, $password): bool
+{
+    $sql = "SELECT * FROM admins a WHERE a.username = :username";
+    $statment = $db->prepare($sql);
+    $statment->execute([':username' => $username]);
+    $user = $statment->fetch(PDO::FETCH_ASSOC);
+    if ($user && password_verify($password, $user['password_hash'])) {
+        $_SESSION['username'] = $user['username'];
+        return true;
+    } else {
+        return false;
+    }
 }
 
 // Redirects back to the list page if the event is null
@@ -51,7 +66,7 @@ function RedirectIfNull($event)
     }
 }
 
-// Validates the form
+// Validates the registration form
 function ValidateRegistration(string $name, string $email, ?Event $event): array
 {
     $errors = [];
@@ -73,4 +88,14 @@ function ValidateRegistration(string $name, string $email, ?Event $event): array
     }
 
     return $errors;
+}
+
+// Validate the user is admin
+function IsAdmin(): bool
+{
+    // If they are logged in username will be set
+    if (isset($_SESSION['username'])) {
+        return true;
+    }
+    return false;
 }
