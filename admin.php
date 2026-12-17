@@ -9,6 +9,7 @@ if (!IsAdmin()) {
     exit;
 }
 
+// Delete is a form. this checks for it being "submitted"
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Validates the id of the event to be deleted
     $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
@@ -58,6 +59,7 @@ $eventList = GetAllEvents($db);
                         <td><?= htmlspecialchars($event->event_date->format('M j, Y g:i A')) ?></td>
                         <td><?= htmlspecialchars($event->location) ?></td>
                         <td>
+                            <!-- Displays "are you sure" popup-->
                             <form method="post" onsubmit="return confirm('Delete this event?');" class="mini-form">
                                 <!-- Mini form to call the delete event function in admin functions -->
                                 <input type="hidden" name="id" value="<?= (int) $event->id ?>">

@@ -46,9 +46,11 @@ function AddRegistration($db, $name, $email, $event)
 function ValidateLogin($db, $username, $password): bool
 {
     $sql = "SELECT * FROM admins a WHERE a.username = :username";
+
     $statment = $db->prepare($sql);
     $statment->execute([':username' => $username]);
     $user = $statment->fetch(PDO::FETCH_ASSOC);
+    
     if ($user && password_verify($password, $user['password_hash'])) {
         $_SESSION['username'] = $user['username'];
         return true;

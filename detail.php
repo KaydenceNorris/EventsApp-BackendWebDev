@@ -3,7 +3,7 @@ session_start();
 require "includes/database.php";
 require_once 'functions/functions.php';
 
-// Using the id passed through the url on list.php as the id to look up
+// Using the id passed through the url sent by list.php as the id to look up
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 $event = GetEventById($db, $id);
@@ -15,6 +15,7 @@ RedirectIfNull($event);
 $errors = [];
 $name = '';
 $email = '';
+// Shows success message after registration
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -84,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <li><?= htmlspecialchars($error) ?></li>
                                 <?php endforeach; ?>
                             </ul>
-                        <?php else: ?>
+                        <?php elseif($success): ?>
                             <p><?= htmlspecialchars("$name has been registered for $event->title"); ?></p>
                         <?php endif; ?>
                         <!-- Hides the registration form if it after the event. -->
