@@ -1,4 +1,4 @@
-#Event App
+Event App
 ## Kaydence Norris
 
 To run this project you must set up you config folder for the database outside of the project folder. You then need to create a file to hold you database host, username, and password. That needs to live outside your project in htdocs You have to put the path to the config file somewhere in your app to be able to connect to your database. 
