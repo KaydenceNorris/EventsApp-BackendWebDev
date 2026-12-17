@@ -1,0 +1,53 @@
+body{
+background-color: #F6F0ED;
+}
+nav{
+    background-color: #2E4057;
+}
+.nav-link{
+    color: #9C7CA5;
+}
+.navbar-brand {
+    font-weight: bolder;
+    font-size: larger;
+}
+.container {
+    padding:2em;
+}
+table {
+    border: solid 3px #2E4057;
+    box-shadow: #2E4057 5px 5px 5px;
+}
+.table thead th {
+    background-color: #2E4057;
+    color: white;
+}
+.table a{
+    color: #2E4057;
+    text-decoration: none;
+    font-weight: bold;
+}
+.btn-danger {
+    background-color: #A4031F;
+}
+.btn-success {
+    background-color: #345830;
+}
+.mini-form{
+    background: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+form{
+    padding: 2%;
+    border: 5px solid #A4031F;
+    background-color: #2E4057;
+}
+.form-label{
+    color: #F6F0ED;
+    font-weight: bold;
+}
+h1 {
+    padding: 2%
+}

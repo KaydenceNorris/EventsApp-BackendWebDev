@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <?php include "includes/nav.php" ?>
     <div class="row justify-content-center">
         <div class="col-lg-8">
-            <h1 class="mb-4">Create Event</h1>
+            <h1 class="mb-4 text-center">Create Event</h1>
             <?php if ($errors): ?>
                 <ul>
                     <?php foreach ($errors as $error): ?>
@@ -73,8 +73,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <textarea class="form-control" id="description" name="description" rows="5" value="<?= htmlspecialchars($description) ?>"></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Save event</button>
-                <a href="admin.php" class="btn btn-outline-secondary">Cancel</a>
+                <div class="d-flex justify-content-center gap-2">
+                    <button type="submit" class="btn btn-success">Save event</button>
+                    <a href="admin.php" class="btn btn-danger">Cancel</a>
+                </div>
             </form>
         </div>
     </div>

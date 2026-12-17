@@ -36,9 +36,12 @@ $eventList = GetAllEvents($db);
 
 <body>
     <?php include "includes/nav.php" ?>
-    <a href="addEvent.php" class="btn">Add Event</a>
-    <!-- Table to display event list -->
-    <div class="table-responsive">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h3 mb-0">Manage Events</h1>
+            <a href="addEvent.php" class="btn btn-success">Add Event</a>
+        </div>
+        <!-- Table to display event list -->
         <table class="table table-striped table-hover align-middle">
             <thead class="table">
                 <tr>
@@ -54,8 +57,8 @@ $eventList = GetAllEvents($db);
                         <td><a href='editEvent.php?id=<?= $event->id ?>'><?= htmlspecialchars($event->title) ?></a></td>
                         <td><?= htmlspecialchars($event->event_date->format('M j, Y g:i A')) ?></td>
                         <td><?= htmlspecialchars($event->location) ?></td>
-                        <td> 
-                            <form method="post" onsubmit="return confirm('Delete this event?');">
+                        <td>
+                            <form method="post" onsubmit="return confirm('Delete this event?');" class="mini-form">
                                 <!-- Mini form to call the delete event function in admin functions -->
                                 <input type="hidden" name="id" value="<?= (int) $event->id ?>">
                                 <button type="submit" class="btn btn-danger btn-sm">Delete</button>

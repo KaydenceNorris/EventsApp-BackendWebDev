@@ -42,22 +42,45 @@ function ValidateEvent($title, $eventDate, $location, $description): array
 }
 
 // Delete an event
-function DeleteEvent($db,$id)
+function DeleteEvent($db, $id)
 {
     // Deletes registrations along with event
     $statement = $db->prepare("DELETE FROM registrations WHERE event_id = :id");
     $statement->execute([':id' => $id]);
-    
+
     $sql = "DELETE FROM events WHERE id = :id";
     $statement = $db->prepare($sql);
     $event = $statement->execute([':id' => $id]);
-
 }
 
 // Update function
-function UpdateEvent($db,$id,$title,$eventDate,$location,$description){
+function UpdateEvent($db, $id, $title, $eventDate, $location, $description)
+{
     $sql = "UPDATE events SET title = :title, event_date = :event_date, location = :location, description = :description WHERE id = :id";
     $statement = $db->prepare($sql);
-    $statement->execute([':title' => $title,':event_date' => $eventDate,':location' => $location,':description' => $description,':id' => $id,
-    ]);
+    $statement->execute([':title' => $title, ':event_date' => $eventDate, ':location' => $location, ':description' => $description, ':id' => $id,]);
+}
+
+// See all registrations 
+function SeeRegistrations($db, $id): array
+{
+    $sql = "SELECT * FROM registrations WHERE registrations.event_id = :id";
+    $statement = $db->prepare($sql);
+    $statement->execute(['id' => $id]);
+    $registrations = [];
+    foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $registrations[] = Registration::fromRow($row);
+    }
+    return $registrations;
+}
+
+// Geting every event including ones that have passed
+function GetEveryEvent($db): array
+{
+    $statement = $db->query("SELECT * FROM events ORDER BY event_date");
+    $events = [];
+    foreach ($statement->fetchAll(PDO::FETCH_ASSOC) as $row) {
+        $events[] = Event::fromRow($row);
+    }
+    return $events;
 }

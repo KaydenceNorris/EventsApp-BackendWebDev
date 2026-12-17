@@ -17,8 +17,8 @@ $eventList = GetAllEvents($db);
 <body>
     <?php include "includes/nav.php"?>
     <!-- Table to display event list -->
-    <div class="table-responsive">
-    <table class="table table-striped table-hover align-middle">
+    <div class="container">
+    <table class="table table-striped">
         <thead class="table">
             <tr>
                 <th scope="col">Event</th>
